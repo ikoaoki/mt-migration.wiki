@@ -34,16 +34,32 @@
 ---
 
 ### 特定の投稿者の記事のみを表示
+#### 一人の投稿者のみ
      <MTEntries>
-     <MTIfMatches var="EntryAuthor" pattern="m/bird/">
-      <MTEntryBody>
-     </MTIfMatches>
+      <MTIfMatches var="EntryAuthor" pattern="m/bird/">
+       <MTEntryTitle>
+      </MTIfMatches>
      </MTEntries>
 
+#### 複数の投稿者
+    <MTEntries>
+     <MTIfNotMatches var="EntryAuthor" pattern="m/(dog|cat)/i">
+       <MTEntryTitle>
+     </MTIfNotMatches>
+    </MTEntries>
+
 #### MT6に書き換え
+#### 一人の投稿者のみ
       <MTEntries author="bird">
        <MTEntryTitle>
       </MTEntries>
+
+#### 複数の投稿者
+    <MTEntries>
+     <MTIf tag="EntryAuthor" like="^(dog|cat)">
+      <MTEntryTitle>
+     </MTIf>
+    </MTEntries>
 
 ---
 
