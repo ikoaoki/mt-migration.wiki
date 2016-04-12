@@ -72,25 +72,25 @@
 #### 一人の投稿者のみ
     <MTEntries>
      <MTIfNotMatches var="EntryAuthor" pattern="m/bird/">
-      <MTEntryBody>
+      <MTEntryTitle>
       </MTIfNotMatches>
      </MTEntries>
 
 #### 複数の投稿者
     <MTEntries>
      <MTIfNotMatches var="EntryAuthor" pattern="m/(dog|cat)/i">
-      <MTEntryBody>
+      <MTEntryTitle>
      </MTIfNotMatches>
     </MTEntries>
 
 
 #### MT6に書き換え
 #### 一人の投稿者のみ
-        <MTEntries>
-        <MTUnless tag="EntryAuthor" eq="bird">
-         <$MTEntryTitle$>
-        </MTUnless>
-        </MTEntries>
+    <MTEntries>
+     <MTUnless tag="EntryAuthor" eq="bird">
+      <MTEntryTitle>
+     </MTUnless>
+    </MTEntries>
 
 #### 複数の投稿者
     <MTEntries>
@@ -108,10 +108,8 @@
 
 #### MT6に書き換え
 #### 記事100達成時のみ
-    <MTIf tag="BlogEntryCount" wq="100">
+    <MTIf tag="BlogEntryCount" eq="100">
      当ブログは100記事を達成しました！
-    <MTElse>
-     当ブログは100記事をまだ達成できてません…
     </MTIf>
 
 #### 記事100達成時以外でも表示する
