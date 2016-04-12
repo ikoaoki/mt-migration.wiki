@@ -15,7 +15,18 @@
     </MTEntries>
 
 #### MT6に書き換え
+##### 特定の箇所だけ
     <MTEntryBody regex_replace="/トフ/g","<img src="/icon/toph.png">">
+
+##### 全体に
+    <MTUnless regex_replace="/トフ/g","<img src="/icon/toph.png">">
+
+    <MTEntries>
+     <MTEntryTitle>
+     <MTEntryBody>
+    </MTEntries>
+
+    </MTUnless>
 
 ---
 
