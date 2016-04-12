@@ -30,6 +30,30 @@
 
 ---
 
+### 複数の条件をまとめて充てる
+    <MTRegexDefine name="pattern1">s|トフ|<strong>トフは可愛い</strong>|g</MTRegexDefine>
+    <MTRegexDefine name="pattern2">s|\[google\]|<a href="http://www.google.co.jp/">[Google]</a>|g</MTRegexDefine>
+
+    <MTEntries regex="pattern1 pattern2">
+     <MTEntryTitle>
+     <MTEntryBody>
+    </MTEntries>
+
+#### MT6に書き換え
+    <MTUnless
+     regex_replace="/トフ/g","<strong>トフは可愛い</strong>"
+     regex_replace="/google/g","<a href="http://www.google.co.jp/">[Google]</a>"
+    >
+
+    <MTEntries>
+     <MTEntryTitle>
+     <MTEntryBody>
+    </MTEntries>
+
+    </MTUnless>
+
+---
+
 ### 特定の単語を含む時に表示
      <MTEntries>
      <MTIfMatches pattern="m/インコ/">
