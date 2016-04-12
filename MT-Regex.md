@@ -35,10 +35,21 @@
 
 ### 特定の投稿者の記事のみを表示
      <MTEntries>
-     <MTIfMatches var="EntryAuthor" pattern="m/(bird|cat|dog)/i">
+     <MTIfMatches var="EntryAuthor" pattern="m/bird/">
       <MTEntryBody>
      </MTIfMatches>
      </MTEntries>
 
 #### MT6に書き換え
-##### MTIf のみで
+      <MTEntries author="bird">
+       <MTEntryTitle>
+      </MTEntries>
+
+---
+
+### 特定の投稿者の記事のみを表示したくない
+       <MTEntries>
+       <MTIfNotMatches var="EntryAuthor" pattern="m/(brad|ben|mena)/i">
+        <MTEntryBody>
+        </MTIfNotMatches>
+       </MTEntries>
