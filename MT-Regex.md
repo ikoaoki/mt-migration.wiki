@@ -49,7 +49,14 @@
 
 ### 特定の投稿者の記事のみを表示したくない
        <MTEntries>
-       <MTIfNotMatches var="EntryAuthor" pattern="m/(brad|ben|mena)/i">
+       <MTIfNotMatches var="EntryAuthor" pattern="m/bird/">
         <MTEntryBody>
         </MTIfNotMatches>
        </MTEntries>
+
+#### MT6に書き換え
+        <MTEntries>
+        <MTUnless tag="EntryAuthor" eq="bird">
+         <$MTEntryTitle$>(<MTEntryAuthor>)
+        </MTUnless>
+        </MTEntries>
