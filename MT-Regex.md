@@ -57,7 +57,7 @@
 
 #### 複数の投稿者
     <MTEntries>
-     <MTIfNotMatches var="EntryAuthor" pattern="m/(brad|ben|mena)/i">
+     <MTIfNotMatches var="EntryAuthor" pattern="m/(dog|cat)/i">
       <MTEntryBody>
      </MTIfNotMatches>
     </MTEntries>
@@ -67,15 +67,15 @@
 #### 一人の投稿者のみ
         <MTEntries>
         <MTUnless tag="EntryAuthor" eq="bird">
-         <$MTEntryTitle$>(<MTEntryAuthor>)
+         <$MTEntryTitle$>
         </MTUnless>
         </MTEntries>
 
 #### 複数の投稿者
-<MTEntries>
- <MTUnless tag="EntryAuthor" like="^(dog|cat)">
-  <$MTEntryTitle$>(<MTEntryAuthor>)
- </MTUnless>
-</MTEntries>
+    <MTEntries>
+     <MTUnless tag="EntryAuthor" like="^(dog|cat)">
+      <MTEntryTitle>
+     </MTUnless>
+    </MTEntries>
 
 ---
