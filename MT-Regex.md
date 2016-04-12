@@ -1,10 +1,23 @@
 ## MT Regex Plugin
 正規表現が使えるようになるプラグイン。
 
+* [特定の単語を違うものに変換する](#特定の単語を違うものに変換する)
 * [特定の単語を含む時に表示](#特定の単語を含む時に表示)
 * [特定の投稿者の記事のみを表示](#特定の投稿者の記事のみを表示)
 * [特定の投稿者の記事のみを表示したくない](#特定の投稿者の記事のみを表示したくない)
 * [記事100件目の時にだけ表示する](#記事100件目の時にだけ表示する)
+
+
+### 特定の単語を違うものに変換する
+    <MTRegexDefine name="toph">s|トフ|<img src="/icon/toph.gif">|g</MTRegexDefine>
+    <MTEntries>
+     <MTEntryBody regex="toph">
+    </MTEntries>
+
+#### MT6に書き換え
+    <MTEntryBody regex_replace="/トフ/g","<img src="/icon/toph.png">">
+
+---
 
 ### 特定の単語を含む時に表示
      <MTEntries>
