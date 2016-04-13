@@ -14,3 +14,10 @@ MT3で使えていた元作者phil ringnaldaのページからは既にDLでき�
     </MTEntryNextInCategory>
 
 #### MT6に書き換え
+    <MTEntryPrevious by_category="1">
+      <a href="<MTEntryPermalink>"><MTEntryTitle></a>
+    </MTEntryPrevious>
+    <a href="<MTEntryPermalink archive_type="Category">"><MTEntryCategory></a>
+    <MTEntryNext by_category="1">
+      <a href="<MTEntryPermalink>"><MTEntryTitle></a>
+    </MTEntryNext>
