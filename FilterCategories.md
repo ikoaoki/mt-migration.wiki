@@ -2,7 +2,7 @@
 特定のカテゴリーを表示/非表示にするプラグイン。
 MTFilterCategoriesタグは、MTCategoriesとMTArchiveListタグ内でのみ使え、MTArchiveType archice_type="Category"タグ内では使えないようです。
 
-MT6で動作確認。
+MT6でも動作は確認。
 
 ### 特定のカテゴリーを非表示にする
     <MTCategories>
@@ -46,7 +46,7 @@ MT6で動作確認。
 #### MT6に書き換え
     <MTIfArchiveType archive_type="Category">
 
-     <MTSetVarBlock name="category"><MTCategoryLabel></MTSetVarBlock>
+    <MTSetVarBlock name="category"><MTCategoryLabel></MTSetVarBlock>
 
     <MTCategories>
       <MTUnless tag="CategoryLabel" like="$category">
@@ -65,6 +65,15 @@ MT6で動作確認。
 
 上記の場合であれば、この記事が、「鳥」「犬」というカテゴリに属していた場合、「鳥」というカテゴリ名しか表示されない。
 
+#### MT6に書き換え
+    <MTEntryCategories>
+      <MTUnless tag="CategoryLabel" like="犬">
+        <a href="<$MTCategoryArchiveLink$>"><$MTCategoryLabel$></a>
+      </MTUnless>
+    </MTEntryCategories>
+
+-----
+
 ### その記事が指定したカテゴリーに所属していた場合のみ、そのカテゴリー名を表示させる
     <MTFilteredEntryCategories include="犬">
       <a href="<$MTCategoryArchiveLink$>"><$MTCategoryLabel$></a>
@@ -72,7 +81,13 @@ MT6で動作確認。
 
 上記の場合であれば、この記事が、「鳥」「犬」というカテゴリに属していた場合、「犬」というカテゴリ名しか表示されない。
 
+#### MT6に書き換え
 
+    <MTEntryCategories>
+      <MTIf tag="CategoryLabel" like="犬">
+        <a href="<$MTCategoryArchiveLink$>"><$MTCategoryLabel$></a>
+      </MTIf>
+    </MTEntryCategories>
 
 
 
