@@ -4,6 +4,14 @@ MTFilterCategoriesタグは、MTCategoriesとMTArchiveListタグ内でのみ使�
 
 MT6でも動作は確認。
 
+* [特定のカテゴリーを非表示にする](#特定のカテゴリーを非表示にする)
+* [特定のカテゴリーを表示する](#特定のカテゴリーを表示する)
+* [現在のカテゴリアーカイブではカテゴリ一覧に表示しない](#現在のカテゴリアーカイブではカテゴリ一覧に表示しない)
+* [その記事が指定したカテゴリーに所属していた場合、そのカテゴリーは表示させない](#その記事が指定したカテゴリーに所属していた場合、そのカテゴリーは表示させない)
+* [その記事が指定したカテゴリーに所属していた場合のみ、そのカテゴリー名を表示させる](#その記事が指定したカテゴリーに所属していた場合のみ、そのカテゴリー名を表示させる)
+* [その記事のメインカテゴリー以外に所属しているカテゴリー名を表示させる](#その記事のメインカテゴリー以外に所属しているカテゴリー名を表示させる)
+* [](#)
+
 ### 特定のカテゴリーを非表示にする
     <MTCategories>
       <MTFilterCategories exclude="犬|猫">
@@ -95,7 +103,7 @@ MT6でも動作は確認。
     サブカテゴリー：<MTFilteredEntryCategories exclude_archive_cat="1" glue=","><a href="<$MTCategoryArchiveLink$>"><$MTCategoryLabel$></a></MTFilteredEntryCategories>
 
 #### MT6に書き換え
-MTには、メインカテゴリを扱う為のMTEntryPrimaryCategoryタグ、メインカテゴリを含まないMTEntryAdditionalCategoriesタグが現在はあるので、それを使える。
+MTには、メインカテゴリを扱う為のMTEntryPrimaryCategoryブロックタグ、メインカテゴリを含まないMTEntryAdditionalCategoriesブロックタグが現在はあるので、それを使える。
 
     <MTIf tag="EntryCategory">
       <MTEntryPrimaryCategory>メインカテゴリー: <MTCategoryLabel></MTEntryPrimaryCategory>
@@ -110,7 +118,7 @@ MTには、メインカテゴリを扱う為のMTEntryPrimaryCategoryタグ、�
       サブカテゴリー: <MTEntryAdditionalCategories glue=","><MTCategoryLabel></MTEntryAdditionalCategories>
     </MTIf>
 
-MTEntryPrimaryCategory、TEntryAdditionalCategoriesを使わないならば、下記のようにも書ける。
+MTEntryPrimaryCategory、MTEntryAdditionalCategoriesを使わないならば、下記のようにも書ける。
 
     <MTSetVarBlock name="main_category"><MTCategoryLabel></MTSetVarBlock>
 
@@ -121,11 +129,3 @@ MTEntryPrimaryCategory、TEntryAdditionalCategoriesを使わないならば、�
         <a href="<MTCategoryArchiveLink>"><MTCategoryLabel></a>
       </MTUnless>
     </MTEntryCategories>
-
-
-
-
-
-
-
-
