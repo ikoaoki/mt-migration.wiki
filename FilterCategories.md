@@ -82,13 +82,45 @@ MT6でも動作は確認。
 上記の場合であれば、この記事が、「鳥」「犬」というカテゴリに属していた場合、「犬」というカテゴリ名しか表示されない。
 
 #### MT6に書き換え
-
     <MTEntryCategories>
       <MTIf tag="CategoryLabel" like="犬">
         <a href="<$MTCategoryArchiveLink$>"><$MTCategoryLabel$></a>
       </MTIf>
     </MTEntryCategories>
 
+-----
+
+### その記事のメインカテゴリー以外に所属しているカテゴリー名を表示させる
+    メインカテゴリー：<MTEntryCategory>
+    サブカテゴリー：<MTFilteredEntryCategories exclude_archive_cat="1" glue=","><a href="<$MTCategoryArchiveLink$>"><$MTCategoryLabel$></a></MTFilteredEntryCategories>
+
+#### MT6に書き換え
+MTには、メインカテゴリを扱う為のMTEntryPrimaryCategoryタグ、メインカテゴリを含まないMTEntryAdditionalCategoriesタグが現在はあるので、それを使える。
+
+    <MTIf tag="EntryCategory">
+      <MTEntryPrimaryCategory>メインカテゴリー: <MTCategoryLabel></MTEntryPrimaryCategory>
+      <MTEntryAdditionalCategories glue="," setvar="sub_cats"><MTCategoryLabel></MTEntryAdditionalCategories>
+      <MTIf name="sub_cats">サブカテゴリー: <MTGetVar name="sub_cats"></MTIf>
+    </MTIf>
+
+上記のように、setvarを使わないのであれば、下記のようにも書ける。
+
+    <MTIf tag="EntryCategory">
+      <MTEntryPrimaryCategory>メインカテゴリー: <MTCategoryLabel></MTEntryPrimaryCategory>
+      サブカテゴリー: <MTEntryAdditionalCategories glue=","><MTCategoryLabel></MTEntryAdditionalCategories>
+    </MTIf>
+
+MTEntryPrimaryCategory、TEntryAdditionalCategoriesを使わないならば、下記のようにも書ける。
+
+    <MTSetVarBlock name="main_category"><MTCategoryLabel></MTSetVarBlock>
+
+    メインカテゴリー：<MTCategoryLabel>
+    サブカテゴリー：
+    <MTEntryCategories>
+      <MTUnless tag="CategoryLabel" like="$main_category">
+        <a href="<MTCategoryArchiveLink>"><MTCategoryLabel></a>
+      </MTUnless>
+    </MTEntryCategories>
 
 
 
